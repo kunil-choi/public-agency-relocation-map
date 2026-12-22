@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>공공기관 이전 지도</title>
-<meta name="claude:search" content="수도권 공공기관 2차 지방이전에서 거론되는 기관, 기관별 반발 정도, 유치를 요구하는 지자체를 보여주는 한국어 인터랙티브 페이지. 지역 타일 지도나 기관 이름을 눌러 서로의 관계를 보고, 표를 반발 정도와 검색어로 거른다. 흰 바탕에 빨강과 청회색을 쓴 신문 데이터 그래픽 형식의 뉴스 정리 페이지.">
+<meta name="claude:search" content="수도권 공공기관 2차 지방이전에서 거론되는 기관, 기관별 반발 정도, 유치를 요구하는 지자체를 보여주는 한국어 인터랙티브 페이지. 시도 윤곽 지도나 기관 이름을 눌러 서로의 관계를 보고, 표를 반발 정도와 검색어로 거른다. 흰 바탕에 빨강과 청회색을 쓴 신문 데이터 그래픽 형식의 뉴스 정리 페이지.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--sub:light-dark(#4a5459,#a9b8bf);--pale:light-dark(#e3ecf0,#1b2a32);--line:light-dark(#b9c6cc,#3a4c56);--red:light-dark(#d10f08,#ff6a60);--slate:light-dark(#2e6f8e,#2e6f8e);--link:light-dark(#22607d,#8cc6e0)}
@@ -27,13 +27,16 @@ button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);colo
 header{border-top:8px solid var(--red);padding-bottom:20px!important}
 .stat{display:inline-block;border:1px solid var(--red);color:var(--red);padding:4px 12px;font-weight:700;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
-#map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
-#map>*{min-height:84px;border-radius:3px;padding:8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;line-height:1.3;font-size:17px;font-weight:700;border:1px solid var(--line)}
-#map small{font-size:13px;font-weight:400}#map .cap{background:none;border-style:dashed;color:var(--sub)}
-#map .on{background:var(--slate);border-color:var(--slate);color:#fff}#map .sel{outline:3px solid var(--red)}
+#map{display:block;width:100%;max-width:470px;height:auto;margin:14px auto 0}
+#map path,#map circle{fill:var(--bg);stroke:var(--sub);stroke-width:.8;stroke-linejoin:round}
+#map .hit{fill:transparent;stroke:none}#map text{font-size:11px;font-weight:700;text-anchor:middle;fill:var(--ink);pointer-events:none}
+#map [data-r]{cursor:pointer}#map [data-r]:hover path{stroke:var(--red);stroke-width:1.6}
+#map .cap path{fill:var(--pale);stroke-dasharray:3 2}#map .cap text,#map .isl{fill:var(--sub)}#map .isl{font-size:9.5px;font-weight:400}
+#map .on path,#map .on circle:not(.hit){fill:var(--slate);stroke:var(--bg)}#map .on text{fill:#fff;paint-order:stroke;stroke:var(--slate);stroke-width:3px;stroke-linejoin:round}
+.lbl{margin:22px 0 8px;font-weight:700}
 #info{border-top:3px solid var(--ink);padding-top:14px;margin-top:14px}
 #info .row{margin:12px 0}
-@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}#map>*{min-height:72px;font-size:15px}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band">
 <div class="stat">공식 발표 전 · 12월 23일 오전 10시 발표 예정</div>
@@ -43,10 +46,24 @@ header{border-top:8px solid var(--red);padding-bottom:20px!important}
 <main>
 <section class="band pale">
 <div class="grid">
-<div><h2>누가 어떤 기관을 원하나</h2><p class="note">지역을 누르면 요구 기관이, 기관을 누르면 요구 지역이 표시됩니다. 위치는 단순화했습니다.</p><div id="map"></div></div>
-<div><div id="info" aria-live="polite"></div></div>
+<div><h2>누가 어떤 기관을 원하나</h2><p class="note">지역을 누르면 요구 기관이, 기관을 누르면 요구 지역이 표시됩니다. 경계는 단순하게 그렸고 섬 위치는 실제와 다릅니다.</p><svg id="map" viewBox="0 0 322 518" role="img" aria-label="시도 지도. 아래 지역 버튼으로도 고를 수 있습니다.">
+<g data-r="경북"><path d="M220.0 162.0L244.0 164.0L276.8 158.0L281.6 190.0L282.4 230.0L276.8 260.0L280.0 270.0L293.6 262.0L289.6 285.0L284.8 305.0L264.0 298.0L249.6 315.0L236.0 312.0L212.0 308.0L216.0 294.0L227.2 288.0L228.8 272.0L233.6 250.0L212.0 243.0L208.0 265.0L201.6 285.0L196.8 306.0L176.0 288.0L158.4 282.0L158.4 267.0L169.6 248.0L156.0 230.0L160.0 205.0L176.0 190.0L200.0 175.0Z"/><circle cx="293" cy="110" r="3.6"/><circle cx="307" cy="118" r="2"/><text x="228.0" y="215.6">경북</text></g>
+<g class="cap"><path d="M60.0 90.0L84.0 62.0L97.6 40.0L112.0 60.0L132.0 82.0L129.6 105.0L152.0 122.0L148.0 148.0L132.0 165.0L120.0 177.0L96.0 172.0L76.0 177.0L62.4 152.0L57.6 128.0L54.4 105.0ZM36.8 108.0L48.0 108.0L49.6 90.0L40.0 87.0Z"/><text x="98.4" y="125.6">수도권</text></g>
+<g data-r="강원"><path d="M97.6 40.0L152.0 37.0L180.0 32.0L196.8 9.0L216.0 50.0L228.0 72.0L244.0 95.0L264.0 130.0L276.8 158.0L244.0 164.0L220.0 162.0L192.0 146.0L168.0 148.0L148.0 148.0L152.0 122.0L129.6 105.0L132.0 82.0L112.0 60.0Z"/><text x="192.0" y="98.6">강원</text></g>
+<g data-r="충북"><path d="M148.0 148.0L168.0 148.0L192.0 146.0L220.0 162.0L200.0 175.0L176.0 190.0L160.0 205.0L156.0 230.0L169.6 248.0L158.4 267.0L137.6 270.0L136.0 255.0L128.0 247.0L131.2 225.0L120.0 221.0L118.4 210.0L108.0 198.0L116.0 190.0L120.0 177.0L132.0 165.0Z"/><text x="150.4" y="187.6">충북</text></g>
+<g data-r="충남"><path d="M76.0 177.0L96.0 172.0L120.0 177.0L116.0 190.0L108.0 198.0L98.4 205.0L101.6 225.0L109.6 229.0L109.6 247.0L120.0 250.0L128.0 247.0L136.0 255.0L137.6 270.0L116.0 258.0L96.0 265.0L80.0 257.0L65.6 270.0L49.6 255.0L48.0 228.0L33.6 215.0L19.2 190.0L32.0 175.0L52.0 167.0Z"/><text x="68.0" y="213.6">충남</text></g>
+<g data-r="세종"><path d="M108.0 198.0L118.4 210.0L120.0 221.0L109.6 229.0L101.6 225.0L98.4 205.0Z"/><circle class="hit" cx="109.2" cy="214.0" r="11"/><text x="109.2" y="217.6">세종</text></g>
+<g data-r="대전"><path d="M109.6 229.0L120.0 221.0L131.2 225.0L128.0 247.0L120.0 250.0L109.6 247.0Z"/><circle class="hit" cx="120.0" cy="236.0" r="11"/><text x="120.0" y="239.6">대전</text></g>
+<g data-r="대구"><path d="M196.8 306.0L201.6 285.0L208.0 265.0L212.0 243.0L233.6 250.0L228.8 272.0L227.2 288.0L216.0 294.0L212.0 308.0Z"/><text x="217.6" y="277.6">대구</text></g>
+<g data-r="전북"><path d="M65.6 270.0L80.0 257.0L96.0 265.0L116.0 258.0L137.6 270.0L158.4 267.0L158.4 282.0L140.0 300.0L136.0 325.0L134.4 340.0L112.0 340.0L88.0 325.0L68.0 330.0L41.6 328.0L46.4 308.0L65.6 298.0L54.4 285.0Z"/><text x="101.6" y="301.6">전북</text></g>
+<g data-r="전남광주"><path d="M41.6 328.0L68.0 330.0L88.0 325.0L112.0 340.0L134.4 340.0L140.8 357.0L152.0 375.0L148.8 404.0L137.6 400.0L128.0 386.0L121.6 422.0L104.0 418.0L108.0 396.0L81.6 428.0L68.0 420.0L50.4 440.0L32.0 412.0L40.0 390.0L30.4 360.0ZM16.0 428.0L32.0 432.0L34.4 418.0L20.0 415.0ZM57.6 437.0L70.4 440.0L68.0 430.0ZM6.4 395.0L16.0 398.0L17.6 380.0L9.6 375.0Z"/><text x="85.6" y="375.6">전남광주</text></g>
+<g data-r="경남"><path d="M158.4 282.0L176.0 288.0L196.8 306.0L212.0 308.0L236.0 312.0L249.6 315.0L257.6 330.0L248.0 343.0L233.6 362.0L216.0 360.0L204.0 368.0L201.6 387.0L172.0 377.0L152.0 375.0L140.8 357.0L134.4 340.0L136.0 325.0L140.0 300.0ZM208.0 390.0L217.6 398.0L226.4 385.0L222.4 370.0L212.0 375.0ZM153.6 395.0L169.6 397.0L168.0 383.0L156.0 382.0Z"/><text x="184.0" y="337.6">경남</text></g>
+<g data-r="울산"><path d="M249.6 315.0L264.0 298.0L284.8 305.0L280.0 322.0L274.4 337.0L257.6 330.0Z"/><circle class="hit" cx="268.0" cy="316.0" r="11"/><text x="268.0" y="319.6">울산</text></g>
+<g data-r="부산"><path d="M257.6 330.0L274.4 337.0L264.0 355.0L249.6 365.0L233.6 362.0L248.0 343.0Z"/><circle class="hit" cx="254.4" cy="350.0" r="11"/><text x="254.4" y="353.6">부산</text></g>
+<g data-r="제주"><path d="M20.8 504.0L32.0 489.0L52.0 482.0L73.6 479.0L83.2 488.0L76.0 500.0L56.0 511.0L29.6 514.0Z"/><text x="52.0" y="501.6">제주</text></g>
+<text class="isl" x="297" y="133">울릉도·독도</text></svg></div>
+<div><div id="info" aria-live="polite"></div><p class="lbl">지역 고르기</p><div class="row" id="rg"></div><p class="lbl">기관 고르기</p><div class="row" id="pick"></div></div>
 </div>
-<p style="margin:26px 0 8px;font-weight:700">기관 고르기</p><div class="row" id="pick"></div>
 </section>
 
 <style>
@@ -107,10 +124,10 @@ const O=[
 ['한국무역보험공사','미확인','','부산 충남',[A,NP]],
 ['KBS·EBS','미확인','정부 검토 대상인지도 확인되지 않음','세종',[DJ,'https://www.pressian.com/pages/articles/2026112516082471668']]
 ].map(([n,l,w,r,s])=>({n,l,w:w||'관련 보도를 찾지 못함',r:r?r.split(' '):[],s}));
-const R={강원:['1/3/2/5','목표 수 미확인','농업·금융 연계(원주)'],충남:['2/1','목표 50곳','기후·에너지·환경, 경제·산업, 국방, 문화·체육·관광'],세종:['2/2','목표 수 미확인','한국은행, KBS·EBS, 연구기관'],충북:['2/3','목표 수 미확인','항공, 바이오·보건의료, 체육'],경북:['2/4','중점 10대 기관','농협중앙회와 마사회가 최우선'],전북:['3/1','목표 40곳','농생명과 금융'],대전:['3/2','목표 40곳','R&D, 지식재산, 방위산업, 철도, 그린테크, 창업·벤처. 개별 기관명은 확인하지 못했습니다'],대구:['3/3','목표 34곳','금융·중소기업 지원, 제조업 AI 전환'],울산:['3/4','목표 수 미확인','에너지. 석유관리원도 희망'],전남광주:['4/1/5/3','목표 46곳','농수산, 에너지·환경, AI·반도체'],경남:['4/3','집중 유치 9곳','산업 지원, 주택·건설, 관광. 건설기술연구원 등도 포함'],부산:['4/4','목표 40곳','금융, 해양, 첨단산업·R&D, 영화·영상'],제주:['5/1/6/3','목표 수 미확인','말산업. 마사회 유치 도민 서명운동']};
+const R={강원:['목표 수 미확인','농업·금융 연계(원주)'],충남:['목표 50곳','기후·에너지·환경, 경제·산업, 국방, 문화·체육·관광'],세종:['목표 수 미확인','한국은행, KBS·EBS, 연구기관'],충북:['목표 수 미확인','항공, 바이오·보건의료, 체육'],경북:['중점 10대 기관','농협중앙회와 마사회가 최우선'],전북:['목표 40곳','농생명과 금융'],대전:['목표 40곳','R&D, 지식재산, 방위산업, 철도, 그린테크, 창업·벤처. 개별 기관명은 확인하지 못했습니다'],대구:['목표 34곳','금융·중소기업 지원, 제조업 AI 전환'],울산:['목표 수 미확인','에너지. 석유관리원도 희망'],전남광주:['목표 46곳','농수산, 에너지·환경, AI·반도체'],경남:['집중 유치 9곳','산업 지원, 주택·건설, 관광. 건설기술연구원 등도 포함'],부산:['목표 40곳','금융, 해양, 첨단산업·R&D, 영화·영상'],제주:['목표 수 미확인','말산업. 마사회 유치 도민 서명운동']};
 const $=i=>document.getElementById(i),lv=l=>`<span class="lv ${l}">${l}</span>`;
 let st={t:'o',k:'IBK기업은행',l:'전체',q:''};
-$('map').innerHTML='<div class="cap" style="grid-area:1/1/2/3">수도권<small>350여 곳 검토</small></div>'+Object.entries(R).map(([k,v])=>`<button data-r="${k}" style="grid-area:${v[0]}">${k}<small>${v[1].replace('목표 수 미확인','')}</small></button>`).join('');
+$('rg').innerHTML=Object.keys(R).map(k=>`<button data-r="${k}">${k}</button>`).join('');
 $('pick').innerHTML=O.map(o=>`<button data-o="${o.n}">${o.n}</button>`).join('');
 $('lvs').innerHTML=['전체','강','중','약','미확인'].map(l=>`<button data-l="${l}">${l} ${l=='전체'?O.length:O.filter(o=>o.l==l).length}</button>`).join('');
 const host=u=>({'newsian.co.kr':'뉴시안','newspim.com':'뉴스핌','gjdream.com':'드림투데이','businesskorea.co.kr':'비즈니스코리아','dt.co.kr':'디지털타임스','ccdn.co.kr':'충청매일','go.seoul.co.kr':'서울신문','jeonmae.co.kr':'전국매일','daejonilbo.com':'대전일보','g-enews.com':'글로벌이코노믹','news.tf.co.kr':'더팩트','daily.hankooki.com':'데일리한국','mt.co.kr':'머니투데이','naeposangga.com':'내포상가(민간 정리)','ajunews.com':'아주경제','view.asiae.co.kr':'아시아경제','news.jkn.co.kr':'재경일보','biz.newdaily.co.kr':'뉴데일리','news1.kr':'뉴스1','biz.heraldcorp.com':'헤럴드경제','kyongbuk.co.kr':'경북일보','pressian.com':'프레시안'})[new URL(u).hostname.replace('www.','')]||'기사';
@@ -121,11 +138,11 @@ const draw=()=>{
  document.querySelectorAll('[data-r]').forEach(b=>{const on=o?o.r.includes(b.dataset.r):b.dataset.r==r;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',o?b.dataset.o==o.n:O.find(x=>x.n==b.dataset.o).r.includes(r)));
  if(o)$('info').innerHTML=`<h3>${o.n}</h3><p>반발 ${lv(o.l)}</p><p>${o.w}</p><p><b>${o.r.length?`유치 요구 ${o.r.length}곳`:'유치를 요구한 지자체를 확인하지 못했습니다'}</b></p><div class="row">${o.r.map(x=>`<button data-r="${x}">${x}</button>`).join('')}</div><p><b>정부 결정:</b> ${o.result||'발표 전'}</p><p class="note">출처: ${src(o)}</p>`;
- else{const m=O.filter(x=>x.r.includes(r));$('info').innerHTML=`<h3>${r}</h3><p>${R[r][1]}</p><p>${R[r][2]}</p><p><b>${m.length?`이 페이지의 기관 중 ${m.length}곳 요구`:'목록에 해당 기관 없음'}</b></p><div class="row">${m.map(x=>`<button data-o="${x.n}">${x.n} ${lv(x.l)}</button>`).join('')}</div>`}
+ else{const m=O.filter(x=>x.r.includes(r));$('info').innerHTML=`<h3>${r}</h3><p>${R[r][0]}</p><p>${R[r][1]}</p><p><b>${m.length?`이 페이지의 기관 중 ${m.length}곳 요구`:'목록에 해당 기관 없음'}</b></p><div class="row">${m.map(x=>`<button data-o="${x.n}">${x.n} ${lv(x.l)}</button>`).join('')}</div>`}
  let c=0;[...$('tb').tBodies[0].rows].forEach((t,i)=>{const x=O[i],ok=(st.l=='전체'||x.l==st.l)&&(x.n+x.r.join(' ')+x.w).toLowerCase().includes(st.q.trim().toLowerCase());t.hidden=!ok;t.style.display=ok?'':'none';c+=ok});
  $('none').hidden=c>0;document.querySelectorAll('[data-l].x,#lvs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==st.l));
 };
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.r)st.t='r',st.k=d.r;else if(d.o)st.t='o',st.k=d.o;else if(d.l)st.l=d.l;draw();if(b.closest('#pick')&&$('map').getBoundingClientRect().bottom<80)$('map').scrollIntoView({block:'start'})});
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-r]');if(!b)return;const d=b.dataset;if(d.r)st.t='r',st.k=d.r;else if(d.o)st.t='o',st.k=d.o;else if(d.l)st.l=d.l;draw();const p=$('info').getBoundingClientRect();if(b.closest('#map')&&p.top>innerHeight-140)$('info').scrollIntoView({block:'center'})});
 $('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
 addEventListener('claude:export',e=>e.detail.setRows('#tb',O.map(o=>({기관:o.n,반발:o.l,근거:o.w,'유치 요구 지자체':o.r.join(', '),출처:o.s.join(' ')}))));
 const h=window.claude?.hot;h?.snapshot?.(()=>st);
